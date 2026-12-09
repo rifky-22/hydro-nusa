@@ -15,10 +15,10 @@
                 </a>
 
                 <address class="not-italic mt-4 space-y-1 text-sm text-slate-400">
-                    <p>Jl. Kemang Raya No. 88, Bangka</p>
-                    <p>Jakarta Selatan</p>
-                    <p>12730</p>
-                    <p class="pt-1 text-slate-300 font-medium">Telp: (021) 718-4590</p>
+                    <p>Jl. Veteran No. 888</p>
+                    <p>Malang Kota</p>
+                    <p>12345</p>
+                    <p class="pt-1 text-slate-300 font-medium">Telp: (083) 854-141-888</p>
                 </address>
 
                 <p class="mt-4 text-xs text-slate-400">

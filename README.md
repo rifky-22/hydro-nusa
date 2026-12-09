@@ -6,6 +6,16 @@ Proyek ini dikembangkan dari studi kasus *Frontend Developer Test* menjadi aplik
 
 ---
 
+## Preview Tampilan (Desktop & Mobile)
+
+### Landing Page (`/`)
+![Mockup Landing Page HydroNusa di Desktop dan Mobile](docs/mockup-landing.png)
+
+### Katalog Produk (`/produk`)
+![Mockup Katalog Produk HydroNusa di Desktop dan Mobile](docs/mockup-catalog.png)
+
+---
+
 ## Fitur Utama
 
 - **Halaman Landing Page (`/`):**
