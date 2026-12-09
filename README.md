@@ -1,59 +1,73 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HydroNusa — Landing Page & Katalog Botol Minum
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website produk **HydroNusa** (brand fiktif botol minum *food-grade*, bebas BPA, dan ramah lingkungan) yang dibangun menggunakan **Laravel 12**, **Vue 3** (Single File Components), **Tailwind CSS v4**, dan **Vite 7**.
 
-## About Laravel
+Proyek ini dikembangkan dari studi kasus *Frontend Developer Test* menjadi aplikasi web multi-halaman dengan komponen interaktif Vue 3 yang terintegrasi penuh ke backend Laravel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Halaman Landing Page (`/`):**
+  - **Desain Responsif Penuh (Mobile-first):** Mobile drawer, keunggulan *zig-zag* (mobile) / 2×2 (tablet) / 4 kolom (desktop), penghargaan 3 kolom, serta section marketplace yang menyesuaikan tiap breakpoint.
+  - **Navigasi Interaktif (`SiteHeader.vue`):** Mendukung link antar halaman (`Beranda`, `Produk`), anchor section, drawer mobile, dan pemicu modal login via composable `useLoginModal`.
+- **Halaman Katalog Produk Terpisah (`/produk`):**
+  - Dapat diakses melalui tombol **Lihat Koleksi** di Hero Banner maupun menu **Produk** pada navbar & footer.
+  - Dibangun dengan **Vue 3 (`ProductCatalog.vue`)**: filter kategori (*Botol Harian*, *Tumbler*, *Sport*, *Botol Anak*), pencarian real-time, pengurutan harga, dan pemilih warna (*color swatch*) interaktif.
+- **Modal Login Animasi (`LoginModal.vue`):**
+  - Mendukung penutupan lewat tombol `X`, `Batal`, klik luar modal (`@click.self`), tombol `Escape`, auto-reset input, serta terhubung ke validasi server-side Laravel (`POST /masuk`).
+- **Widget Chat Bantuan & Toast Notifikasi (`ChatWidget.vue`, `FlashToast.vue`):**
+  - Popover CS mini (`POST /hubungi-kami`) dengan validasi `@csrf` Laravel dan toast notifikasi otomatis.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tech Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend:** PHP 8.2+, Laravel 12
+- **Frontend:** Vue 3 (`<script setup>` SFC), Blade Templates, Tailwind CSS v4 (`@tailwindcss/vite`), Vite 7
+- **Font:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)
+- **Testing:** PHPUnit (`Tests\Feature\HydroNusaTest`)
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Cara Menjalankan di Lokal (Laragon / PHP)
 
-### Premium Partners
+1. **Clone repository:**
+   ```bash
+   git clone https://github.com/USERNAME_ANDA/hydro-nusa.git
+   cd hydro-nusa
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+2. **Install dependensi PHP & Node.js:**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Contributing
+3. **Siapkan environment & app key:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *(Opsional: atur `SESSION_DRIVER=file` dan `CACHE_STORE=file` di `.env` jika ingin menjalankan langsung tanpa setup database).*
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. **Build aset frontend:**
+   ```bash
+   npm run build
+   ```
+   *(Atau jalankan `npm run dev` selama pengembangan).*
 
-## Code of Conduct
+5. **Jalankan aplikasi:**
+   - **Melalui Laragon:** Tempatkan folder di `laragon/www/hydro-nusa`, reload Laragon, lalu buka `http://hydro-nusa.test` (atau `http://hydro-nusa.test:8080` sesuai port Nginx/Apache Laragon).
+   - **Melalui Artisan Serve:**
+     ```bash
+     php artisan serve
+     ```
+     Lalu buka `http://127.0.0.1:8000`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Catatan
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Seluruh nama brand (**HydroNusa**), katalog produk, penghargaan, dan alamat kontak pada proyek ini bersifat fiktif dan dibuat untuk keperluan portofolio.

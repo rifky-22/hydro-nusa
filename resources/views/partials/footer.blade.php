@@ -32,11 +32,11 @@
             <nav aria-label="Kategori Produk">
                 <h3 class="text-sm font-bold uppercase tracking-wider text-white">Produk</h3>
                 <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                    <li><a href="#katalog" class="hover:text-teal-400 transition">Promo</a></li>
-                    <li><a href="#katalog" class="hover:text-teal-400 transition">Baru</a></li>
-                    <li><a href="#katalog" class="hover:text-teal-400 transition">Botol Harian</a></li>
-                    <li><a href="#katalog" class="hover:text-teal-400 transition">Tumbler Tahan Panas</a></li>
-                    <li><a href="#katalog" class="hover:text-teal-400 transition">Botol Anak</a></li>
+                    <li><a href="{{ route('products.index') }}" class="hover:text-teal-400 transition">Semua Koleksi</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'Botol Harian']) }}" class="hover:text-teal-400 transition">Botol Harian</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'Tumbler']) }}" class="hover:text-teal-400 transition">Tumbler Tahan Panas</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'Sport']) }}" class="hover:text-teal-400 transition">Botol Sport</a></li>
+                    <li><a href="{{ route('products.index', ['kategori' => 'Botol Anak']) }}" class="hover:text-teal-400 transition">Botol Anak</a></li>
                 </ul>
             </nav>
 
@@ -44,13 +44,13 @@
             <nav aria-label="Informasi Perusahaan">
                 <h3 class="text-sm font-bold uppercase tracking-wider text-white">Perusahaan</h3>
                 <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                    <li><a href="#tentang" class="hover:text-teal-400 transition">About</a></li>
-                    <li><a href="#kontak" class="hover:text-teal-400 transition">Contact Us</a></li>
-                    <li><a href="#tentang" class="hover:text-teal-400 transition">Lowongan Kerja</a></li>
-                    <li><a href="#keunggulan" class="hover:text-teal-400 transition">Gallery</a></li>
-                    <li><a href="#penghargaan" class="hover:text-teal-400 transition">Blog</a></li>
-                    <li><a href="#tentang" class="hover:text-teal-400 transition">Kebijakan Privasi</a></li>
-                    <li><a href="#tentang" class="hover:text-teal-400 transition">Syarat dan Ketentuan</a></li>
+                    <li><a href="{{ route('home') }}#tentang" class="hover:text-teal-400 transition">About</a></li>
+                    <li><a href="{{ route('home') }}#kontak" class="hover:text-teal-400 transition">Contact Us</a></li>
+                    <li><a href="{{ route('home') }}#tentang" class="hover:text-teal-400 transition">Lowongan Kerja</a></li>
+                    <li><a href="{{ route('home') }}#keunggulan" class="hover:text-teal-400 transition">Gallery</a></li>
+                    <li><a href="{{ route('home') }}#penghargaan" class="hover:text-teal-400 transition">Blog</a></li>
+                    <li><a href="{{ route('home') }}#tentang" class="hover:text-teal-400 transition">Kebijakan Privasi</a></li>
+                    <li><a href="{{ route('home') }}#tentang" class="hover:text-teal-400 transition">Syarat dan Ketentuan</a></li>
                 </ul>
             </nav>
 

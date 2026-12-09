@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'HydroNusa')
+@section('title', 'HydroNusa — Botol Minum Andalan untuk Setiap Aktivitas')
 
 @section('content')
 
@@ -28,7 +28,7 @@
                         Botol minum modern dengan material food-grade premium, anti bocor, dan desain ergonomis untuk menemani hari Anda.
                     </p>
                     <div class="mt-5 flex flex-wrap gap-3">
-                        <a href="#katalog" class="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition shadow-md">
+                        <a href="{{ route('products.index') }}" class="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition shadow-md">
                             Lihat Koleksi
                         </a>
                         <a href="#keunggulan" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 backdrop-blur transition">
@@ -63,100 +63,8 @@
         </div>
     </section>
 
-    <!-- Section Katalog Produk Interaktif -->
-    <section id="katalog" aria-labelledby="katalog-heading" class="bg-white border-y border-slate-200/80 py-12 lg:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Koleksi Pilihan</span>
-                    <h2 id="katalog-heading" class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
-                        Katalog Produk HydroNusa
-                    </h2>
-                    <p class="mt-2 text-sm text-slate-600 max-w-xl">
-                        Pilih kategori botol minum yang paling pas untuk kebutuhan harian, olahraga, maupun keluarga Anda.
-                    </p>
-                </div>
-
-                <!-- Category Filter Pills -->
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori produk">
-                    @foreach ($categories as $index => $category)
-                        <button
-                            type="button"
-                            data-filter-btn="{{ $category }}"
-                            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer {{ $index === 0 ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-500 hover:text-teal-700' }}"
-                        >
-                            {{ $category }}
-                        </button>
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                @foreach ($products as $product)
-                    <article
-                        data-product-card
-                        data-category="{{ $product['category'] }}"
-                        class="bg-slate-50 rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col"
-                    >
-                        <figure class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                            <img
-                                src="{{ $product['image'] }}"
-                                alt="{{ $product['name'] }}"
-                                class="w-full h-full object-cover hover:scale-105 transition duration-300"
-                            />
-                            @if ($product['badge'])
-                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-600 text-white shadow-sm">
-                                    {{ $product['badge'] }}
-                                </span>
-                            @endif
-                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/90 text-slate-800 backdrop-blur">
-                                {{ $product['capacity'] }}
-                            </span>
-                        </figure>
-
-                        <div class="p-5 flex-1 flex flex-col">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">
-                                {{ $product['category'] }}
-                            </span>
-                            <h3 class="mt-1 text-lg font-bold text-slate-900">{{ $product['name'] }}</h3>
-                            <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">{{ $product['description'] }}</p>
-
-                            <!-- Interactive Color Swatches -->
-                            <div class="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
-                                <div>
-                                    <p class="text-[11px] text-slate-500">
-                                        Warna: <span data-selected-color class="font-semibold text-slate-700">{{ $product['colors'][0]['name'] }}</span>
-                                    </p>
-                                    <div data-color-group class="mt-1.5 flex items-center gap-2">
-                                        @foreach ($product['colors'] as $cIndex => $color)
-                                            <button
-                                                type="button"
-                                                data-color-btn
-                                                data-color-name="{{ $color['name'] }}"
-                                                aria-label="Pilih warna {{ $color['name'] }}"
-                                                style="background-color: {{ $color['hex'] }}"
-                                                class="w-5 h-5 rounded-full border border-slate-300 transition cursor-pointer {{ $cIndex === 0 ? 'ring-2 ring-offset-2 ring-teal-600' : '' }}"
-                                            ></button>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                <div class="text-right">
-                                    <p class="text-base font-extrabold text-slate-900">{{ $product['price'] }}</p>
-                                    <a href="#tersedia" class="inline-block mt-1 text-xs font-bold text-teal-600 hover:text-teal-700">
-                                        Beli sekarang &rarr;
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
     <!-- Section Penghargaan -->
-    <section id="penghargaan" aria-labelledby="penghargaan-heading" class="bg-teal-50/70 border-b border-teal-100 py-12 lg:py-16">
+    <section id="penghargaan" aria-labelledby="penghargaan-heading" class="bg-teal-50/70 border-y border-teal-100 py-12 lg:py-16">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-xl mx-auto">
                 <h2 id="penghargaan-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
