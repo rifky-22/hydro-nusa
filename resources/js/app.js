@@ -1,7 +1,7 @@
 import './bootstrap';
 import { createApp } from 'vue';
 import SiteHeader from './components/SiteHeader.vue';
-import LoginModal from './components/LoginModal.vue';
+import AuthPage from './components/AuthPage.vue';
 import ChatWidget from './components/ChatWidget.vue';
 import ProductCatalog from './components/ProductCatalog.vue';
 import FlashToast from './components/FlashToast.vue';
@@ -17,6 +17,6 @@ function mountVueComponent(selector, Component) {
 
 mountVueComponent('#vue-flash-toast', FlashToast);
 mountVueComponent('#vue-navbar', SiteHeader);
-mountVueComponent('#vue-login-modal', LoginModal);
+mountVueComponent('#vue-auth-page', AuthPage);
 mountVueComponent('#vue-chat-widget', ChatWidget);
 mountVueComponent('#vue-product-catalog', ProductCatalog);

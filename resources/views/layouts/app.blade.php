@@ -18,12 +18,10 @@
 <body class="bg-slate-50 text-slate-800 antialiased">
     <div id="top" class="min-h-screen flex flex-col">
 
-        @if (session('status'))
-            <div
-                id="vue-flash-toast"
-                data-props="{{ json_encode(['message' => session('status')]) }}"
-            ></div>
-        @endif
+        <div
+            id="vue-flash-toast"
+            data-props="{{ json_encode(['message' => session('status', '')]) }}"
+        ></div>
 
         @include('partials.navbar')
 
@@ -33,7 +31,6 @@
 
         @include('partials.footer')
         @include('partials.chat-widget')
-        @include('partials.login-modal')
 
     </div>
 </body>

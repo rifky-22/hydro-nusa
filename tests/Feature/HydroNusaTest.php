@@ -17,8 +17,8 @@ class HydroNusaTest extends TestCase
         $response->assertSee('Tersedia Di');
         $response->assertSee('Top Brand 2016-2020');
         $response->assertSee(route('products.index'), false);
+        $response->assertSee(route('login.page'), false);
         $response->assertSee('vue-navbar');
-        $response->assertSee('vue-login-modal');
         $response->assertSee('vue-chat-widget');
     }
 
@@ -33,20 +33,13 @@ class HydroNusaTest extends TestCase
         $response->assertSee('Tumbler');
     }
 
-    public function test_login_demo_validates_and_redirects_with_status(): void
+    public function test_login_page_renders_full_page_auth_with_demo_credentials(): void
     {
-        $invalid = $this->post('/masuk', [
-            'email' => 'bukan-email',
-            'password' => '123',
-        ]);
-        $invalid->assertSessionHasErrors(['email', 'password']);
+        $response = $this->get('/masuk');
 
-        $valid = $this->post('/masuk', [
-            'email' => 'budi@example.com',
-            'password' => 'rahasia123',
-        ]);
-        $valid->assertRedirect();
-        $valid->assertSessionHas('status');
+        $response->assertStatus(200);
+        $response->assertSee('vue-auth-page');
+        $response->assertSee('tes123@gmail.com');
     }
 
     public function test_contact_message_validates_and_redirects_with_status(): void

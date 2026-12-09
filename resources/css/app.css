@@ -4,6 +4,7 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../**/*.vue';
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
@@ -14,31 +15,7 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Modal & Chat Panel Smooth Transitions */
-.modal-overlay {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-.modal-overlay.is-open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.modal-panel {
-    transform: translateY(-16px) scale(0.96);
-    opacity: 0;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.modal-overlay.is-open .modal-panel {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-}
-
+/* Chat Panel Smooth Transition */
 .chat-panel {
     opacity: 0;
     visibility: hidden;
@@ -52,4 +29,162 @@ html {
     visibility: visible;
     pointer-events: auto;
     transform: translateY(0) scale(1);
+}
+
+/* ==================== FULL-PAGE ANIMATED LOGIN & REGISTER ==================== */
+.auth-page-bg {
+    background: linear-gradient(135deg, #f1f5f9 0%, #ccfbf1 50%, #e2e8f0 100%);
+}
+
+.auth-container {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    height: 550px;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+}
+
+.auth-form-box {
+    position: absolute;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 40px;
+    z-index: 1;
+    transition: 0.35s ease-in-out 0.35s, visibility 0s 0.38s;
+}
+
+.auth-container.active .auth-form-box {
+    right: 50%;
+}
+
+.auth-form-box.register {
+    visibility: hidden;
+}
+
+.auth-container.active .auth-form-box.register {
+    visibility: visible;
+}
+
+.auth-container.active .auth-form-box.login {
+    visibility: hidden;
+}
+
+.auth-toggle-box {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.auth-toggle-box::before {
+    content: '';
+    position: absolute;
+    left: -250%;
+    width: 300%;
+    height: 100%;
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    border-radius: 150px;
+    z-index: 2;
+    transition: 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.auth-container.active .auth-toggle-box::before {
+    left: 50%;
+}
+
+.auth-toggle-panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 32px;
+    z-index: 3;
+    pointer-events: auto;
+    transition: 0.35s ease-in-out;
+}
+
+.auth-toggle-panel.toggle-left {
+    left: 0;
+    transition-delay: 0.4s;
+}
+
+.auth-container.active .auth-toggle-panel.toggle-left {
+    left: -50%;
+    transition-delay: 0.1s;
+}
+
+.auth-toggle-panel.toggle-right {
+    right: -50%;
+    transition-delay: 0.1s;
+}
+
+.auth-container.active .auth-toggle-panel.toggle-right {
+    right: 0;
+    transition-delay: 0.4s;
+}
+
+@media screen and (max-width: 720px) {
+    .auth-container {
+        height: 680px;
+    }
+
+    .auth-form-box {
+        bottom: 0;
+        width: 100%;
+        height: 70%;
+        padding: 24px;
+    }
+
+    .auth-container.active .auth-form-box {
+        right: 0;
+        bottom: 30%;
+    }
+
+    .auth-toggle-box::before {
+        left: 0;
+        top: -270%;
+        width: 100%;
+        height: 300%;
+        border-radius: 20vw;
+    }
+
+    .auth-container.active .auth-toggle-box::before {
+        left: 0;
+        top: 70%;
+    }
+
+    .auth-toggle-panel {
+        width: 100%;
+        height: 30%;
+        padding: 20px;
+    }
+
+    .auth-toggle-panel.toggle-left {
+        top: 0;
+    }
+
+    .auth-container.active .auth-toggle-panel.toggle-left {
+        left: 0;
+        top: -30%;
+    }
+
+    .auth-toggle-panel.toggle-right {
+        right: 0;
+        bottom: -30%;
+    }
+
+    .auth-container.active .auth-toggle-panel.toggle-right {
+        bottom: 0;
+    }
 }

@@ -186,21 +186,11 @@ class HomeController extends Controller
     }
 
     /**
-     * Simulasi login untuk demo portofolio dengan validasi Laravel.
+     * Tampilkan halaman penuh Login & Register demo HydroNusa.
      */
-    public function loginDemo(Request $request): RedirectResponse
+    public function loginPage(): View
     {
-        $validated = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'min:6'],
-        ], [
-            'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal 6 karakter.',
-        ]);
-
-        return back()->with('status', 'Selamat datang kembali, ' . $validated['email'] . '! (Mode demo portofolio)');
+        return view('auth.login');
     }
 
     /**
