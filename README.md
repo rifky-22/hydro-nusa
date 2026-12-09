@@ -1,4 +1,4 @@
-# HydroNusa — Landing Page & Katalog Botol Minum
+# HydroNusa: Landing Page & Katalog Botol Minum
 
 Website produk **HydroNusa** (brand fiktif botol minum *food-grade*, bebas BPA, dan ramah lingkungan) yang dibangun menggunakan **Laravel 12**, **Vue 3** (Single File Components), **Tailwind CSS v4**, dan **Vite 7**.
 
@@ -34,7 +34,7 @@ Proyek ini dikembangkan dari studi kasus *Frontend Developer Test* menjadi aplik
 
 1. **Clone repository:**
    ```bash
-   git clone https://github.com/USERNAME_ANDA/hydro-nusa.git
+   git clone https://github.com/rifky-22/hydro-nusa.git
    cd hydro-nusa
    ```
 

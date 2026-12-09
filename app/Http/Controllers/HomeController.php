@@ -63,11 +63,11 @@ class HomeController extends Controller
         ];
 
         $marketplaces = [
-            ['name' => 'Tokopedia', 'url' => '#tersedia', 'mobile_order' => 'order-1'],
-            ['name' => 'Bukalapak', 'url' => '#tersedia', 'mobile_order' => 'order-2'],
-            ['name' => 'Shopee', 'url' => '#tersedia', 'mobile_order' => 'order-3'],
-            ['name' => 'Lazada', 'url' => '#tersedia', 'mobile_order' => 'order-5 md:order-4'],
-            ['name' => 'Blibli', 'url' => '#tersedia', 'mobile_order' => 'order-4 md:order-5'],
+            ['name' => 'Tokopedia', 'slug' => 'tokopedia', 'url' => '#tersedia', 'mobile_order' => 'order-1'],
+            ['name' => 'Bukalapak', 'slug' => 'bukalapak', 'url' => '#tersedia', 'mobile_order' => 'order-2'],
+            ['name' => 'Shopee', 'slug' => 'shopee', 'url' => '#tersedia', 'mobile_order' => 'order-3'],
+            ['name' => 'Lazada', 'slug' => 'lazada', 'url' => '#tersedia', 'mobile_order' => 'order-5 md:order-4'],
+            ['name' => 'Blibli', 'slug' => 'blibli', 'url' => '#tersedia', 'mobile_order' => 'order-4 md:order-5'],
         ];
 
         return view('home', compact('features', 'awards', 'marketplaces'));

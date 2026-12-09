@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="HydroNusa — Botol minum modern food-grade, bebas BPA, anti bocor, dan bergaransi resmi 1 tahun." />
-    <title>@yield('title', 'HydroNusa — Botol Minum Andalan untuk Setiap Aktivitas')</title>
+    <meta name="description" content="HydroNusa: Botol minum modern food-grade, bebas BPA, anti bocor, dan bergaransi resmi 1 tahun." />
+    <title>@yield('title', 'HydroNusa: Botol Minum Andalan untuk Setiap Aktivitas')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}" />
+    <link rel="shortcut icon" href="{{ asset('favicon.svg') }}" />
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'HydroNusa — Botol Minum Andalan untuk Setiap Aktivitas')
+@section('title', 'HydroNusa')
 
 @section('content')
 
@@ -121,9 +121,11 @@
             @foreach ($marketplaces as $marketplace)
                 <a
                     href="{{ $marketplace['url'] }}"
-                    class="{{ $marketplace['mobile_order'] }} w-48 md:w-36 lg:w-auto lg:px-7 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm text-center shadow-sm transition"
+                    aria-label="Beli HydroNusa di {{ $marketplace['name'] }}"
+                    class="{{ $marketplace['mobile_order'] }} w-48 md:w-36 lg:w-auto lg:px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-teal-400 hover:shadow-md text-slate-800 font-bold text-sm shadow-sm transition inline-flex items-center justify-center gap-2.5"
                 >
-                    {{ $marketplace['name'] }}
+                    @include('partials.marketplace-icon', ['slug' => $marketplace['slug']])
+                    <span>{{ $marketplace['name'] }}</span>
                 </a>
             @endforeach
         </div>
